@@ -45,7 +45,7 @@ public class MarauderAnimator extends AzEntityAnimator<MarauderEntity> {
                                             event.getAnimatable().getX(),
                                             event.getAnimatable().getY(),
                                             event.getAnimatable().getZ(),
-                                            SoundEvents.METAL_STEP,
+                                            SoundEvents.METAL.stepSound().orElseThrow().value(),
                                             SoundSource.HOSTILE,
                                             1.00F,
                                             1.0F,

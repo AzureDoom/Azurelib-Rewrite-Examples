@@ -125,7 +125,7 @@ spotless {
         endWithNewline()
         importOrder("", "java", group.toString(), "\\#")
         leadingTabsToSpaces(4)
-        removeUnusedImports()
+        removeUnusedImports('cleanthat-javaparser-unnecessaryimport')
         trimTrailingWhitespace()
     }
 }

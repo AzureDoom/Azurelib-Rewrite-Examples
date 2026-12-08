@@ -41,11 +41,11 @@ public class CreeperRenderer extends AzEntityRenderer<Creeper> {
         var partialTick = contextPipeline.partialTick();
         var swellFactor = entity.getSwelling(partialTick);
         var swellMod = 1 + Mth.sin(swellFactor * 100f) * swellFactor * 0.01f;
-        swellFactor = (float) Math.pow(Mth.clamp(swellFactor, 0f, 1f), 3);
+        swellFactor = (float) Math.pow(Math.clamp(swellFactor, 0f, 1f), 3);
         var horizontalSwell = (1 + swellFactor * 0.4f) * swellMod;
         var verticalSwell = (1 + swellFactor * 0.1f) / swellMod;
         var isSwellFactorEvenlyScaled = (swellFactor * 10) % 2 == 0;
-        var normalizedSwellFactor = Mth.clamp(swellFactor, 0.5F, 1);
+        var normalizedSwellFactor = Math.clamp(swellFactor, 0.5F, 1);
         var isEntityHurtOrDead = entity.hurtTime > 0 || entity.deathTime > 0;
 
         contextPipeline.setPackedOverlay(

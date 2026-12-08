@@ -1,26 +1,33 @@
 package mod.azure.azexamples;
 
-import mod.azure.azexamples.entities.meshtest.MeshTestRenderer;
 import mod.azure.azurelib.render.armor.AzArmorRendererRegistry;
 import mod.azure.azurelib.render.item.AzItemRendererRegistry;
 import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
+
+import java.util.Objects;
 
 import mod.azure.azexamples.blocks.StargateBlockItemRenderer;
 import mod.azure.azexamples.blocks.blockentity.StargateBlockRenderer;
 import mod.azure.azexamples.blocks.jukebox.JukeboxResonatorRenderer;
-import mod.azure.azexamples.entities.creeper.CreeperRenderer;
 import mod.azure.azexamples.entities.doomhunter.DoomHunterRenderer;
 import mod.azure.azexamples.entities.gremlin.GremlinRenderer;
 import mod.azure.azexamples.entities.juravenator.JuravenatorRenderer;
 import mod.azure.azexamples.entities.manul.ManulRenderer;
 import mod.azure.azexamples.entities.marauder.MarauderRenderer;
 import mod.azure.azexamples.entities.marine.MarineRenderer;
+import mod.azure.azexamples.entities.meshtest.MeshTestRenderer;
 import mod.azure.azexamples.entities.optimusprime.OptimusPrimeRenderer;
 import mod.azure.azexamples.items.PistolRenderer;
 import mod.azure.azexamples.items.armors.DoomicornArmorRenderer;
@@ -53,19 +60,46 @@ public class FabricLibClientMod implements ClientModInitializer {
             ItemRegistry.DOOMICORN_LEGGINGS.get(),
             ItemRegistry.DOOMICORN_BOOTS.get()
         );
-        EntityRenderers.register(EntityRegistry.DOOMHUNTER.get(), DoomHunterRenderer::new);
-        EntityRenderers.register(EntityRegistry.MARAUDER.get(), MarauderRenderer::new);
-        EntityRenderers.register(EntityRegistry.MANUL.get(), ManulRenderer::new);
-        EntityRenderers.register(EntityRegistry.JURAVENATOR.get(), JuravenatorRenderer::new);
-        EntityRenderers.register(EntityRegistry.MARINE.get(), MarineRenderer::new);
-        EntityRenderers.register(EntityRegistry.GREMLIN.get(), GremlinRenderer::new);
-        EntityRenderers.register(EntityRegistry.OPTIMUSPRIME.get(), OptimusPrimeRenderer::new);
-        EntityRegistry.MESH_TESTS.forEach(type -> EntityRenderers.register(type.get(), MeshTestRenderer::new));
-        EntityRenderers.register(EntityTypes.CREEPER, CreeperRenderer::new);
-        BlockEntityRenderers.register(
-            EntityRegistry.STARGATE_BLOCK_ENTITY.get(),
-            (BlockEntityRendererProvider.Context rendererDispatcherIn) -> new StargateBlockRenderer()
+        registerEntityRenderer(EntityRegistry.DOOMHUNTER.get(), DoomHunterRenderer::new);
+        registerEntityRenderer(EntityRegistry.MARAUDER.get(), MarauderRenderer::new);
+        registerEntityRenderer(EntityRegistry.MANUL.get(), ManulRenderer::new);
+        registerEntityRenderer(EntityRegistry.JURAVENATOR.get(), JuravenatorRenderer::new);
+        registerEntityRenderer(EntityRegistry.MARINE.get(), MarineRenderer::new);
+        registerEntityRenderer(EntityRegistry.GREMLIN.get(), GremlinRenderer::new);
+        registerEntityRenderer(EntityRegistry.OPTIMUSPRIME.get(), OptimusPrimeRenderer::new);
+        EntityRegistry.MESH_TESTS.forEach(
+            type -> registerEntityRenderer(type.get(), MeshTestRenderer::new)
         );
-        BlockEntityRenderers.register(BlockEntityTypes.JUKEBOX, ctx -> new JukeboxResonatorRenderer());
+        registerBlockRenderer(
+            EntityRegistry.STARGATE_BLOCK_ENTITY.get(),
+            ctx -> new StargateBlockRenderer()
+        );
+
+        registerBlockRenderer(
+            BlockEntityTypes.JUKEBOX,
+            ctx -> new JukeboxResonatorRenderer()
+        );
+    }
+
+    private static <T extends Entity> void registerEntityRenderer(
+            EntityType<? extends T> type,
+            EntityRendererProvider<T> provider
+    ) {
+        Registry.register(
+                BuiltInClientRegistries.ENTITY_RENDERER,
+                Objects.requireNonNull(BuiltInRegistries.ENTITY_TYPE.getKey(type)),
+                (EntityRendererProvider<T>) provider::create
+        );
+    }
+
+    private static <T extends BlockEntity, S extends BlockEntityRenderState> void registerBlockRenderer(
+            BlockEntityType<? extends T> type,
+            BlockEntityRendererProvider<T, S> provider
+    ) {
+        Registry.register(
+                BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                Objects.requireNonNull(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type)),
+                (BlockEntityRendererProvider<T, S>) provider::create
+        );
     }
 }

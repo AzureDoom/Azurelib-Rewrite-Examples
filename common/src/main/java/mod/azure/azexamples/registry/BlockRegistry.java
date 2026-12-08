@@ -1,7 +1,7 @@
 package mod.azure.azexamples.registry;
 
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.function.Supplier;
@@ -23,7 +23,7 @@ public class BlockRegistry {
             "stargate",
             StargateBlock::new,
             BlockBehaviour.Properties.of()
-                .sound(SoundType.DRIPSTONE_BLOCK)
+                .sound(BlockSoundSets.DRIPSTONE_BLOCK)
                 .strength(5.0f, 8.0f)
                 .noOcclusion()
         );
