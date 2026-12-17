@@ -2,6 +2,7 @@ package mod.azure.azexamples;
 
 import mod.azure.azexamples.entities.creeper.CreeperRenderer;
 import mod.azure.azurelib.render.armor.AzArmorRendererRegistry;
+import mod.azure.azurelib.render.entity.AzEntityRendererRegistry;
 import mod.azure.azurelib.render.item.AzItemRendererRegistry;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.core.registries.ClientRegistries;
@@ -69,6 +70,8 @@ public class NeoForgeClientMod {
                 ItemRegistry.DOOMICORN_LEGGINGS.get(),
                 ItemRegistry.DOOMICORN_BOOTS.get()
             );
+
+            AzEntityRendererRegistry.replace(EntityTypes.CREEPER, CreeperRenderer::new);
         });
     }
 

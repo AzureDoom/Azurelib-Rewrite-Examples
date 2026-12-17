@@ -1,6 +1,7 @@
 package mod.azure.azexamples;
 
 import mod.azure.azurelib.render.armor.AzArmorRendererRegistry;
+import mod.azure.azurelib.render.entity.AzEntityRendererRegistry;
 import mod.azure.azurelib.render.item.AzItemRendererRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
@@ -11,6 +12,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -21,6 +23,7 @@ import java.util.Objects;
 import mod.azure.azexamples.blocks.StargateBlockItemRenderer;
 import mod.azure.azexamples.blocks.blockentity.StargateBlockRenderer;
 import mod.azure.azexamples.blocks.jukebox.JukeboxResonatorRenderer;
+import mod.azure.azexamples.entities.creeper.CreeperRenderer;
 import mod.azure.azexamples.entities.doomhunter.DoomHunterRenderer;
 import mod.azure.azexamples.entities.gremlin.GremlinRenderer;
 import mod.azure.azexamples.entities.juravenator.JuravenatorRenderer;
@@ -67,6 +70,7 @@ public class FabricLibClientMod implements ClientModInitializer {
         registerEntityRenderer(EntityRegistry.MARINE.get(), MarineRenderer::new);
         registerEntityRenderer(EntityRegistry.GREMLIN.get(), GremlinRenderer::new);
         registerEntityRenderer(EntityRegistry.OPTIMUSPRIME.get(), OptimusPrimeRenderer::new);
+        AzEntityRendererRegistry.replace(EntityTypes.CREEPER, CreeperRenderer::new);
         EntityRegistry.MESH_TESTS.forEach(
             type -> registerEntityRenderer(type.get(), MeshTestRenderer::new)
         );

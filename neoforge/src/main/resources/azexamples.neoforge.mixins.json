@@ -15,7 +15,6 @@
     "VillagerMixin"
   ],
   "client": [
-    "EntityRenderersMixin",
     "HeldItemRendererMixin",
     "GameRendererMixin",
     "MinecraftMixin"
