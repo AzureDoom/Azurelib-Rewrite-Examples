@@ -18,6 +18,7 @@ import mod.azure.azexamples.blocks.jukebox.JukeboxResonatorRenderer;
 import mod.azure.azexamples.entities.creeper.CreeperRenderer;
 import mod.azure.azexamples.entities.doomhunter.DoomHunterRenderer;
 import mod.azure.azexamples.entities.gremlin.GremlinRenderer;
+import mod.azure.azexamples.entities.invertedcubes.InvertedCubesRenderer;
 import mod.azure.azexamples.entities.juravenator.JuravenatorRenderer;
 import mod.azure.azexamples.entities.manul.ManulRenderer;
 import mod.azure.azexamples.entities.marauder.MarauderRenderer;
@@ -62,6 +63,7 @@ public class FabricLibClientMod implements ClientModInitializer {
         EntityRendererRegistry.register(EntityRegistry.MARINE.get(), MarineRenderer::new);
         EntityRendererRegistry.register(EntityRegistry.GREMLIN.get(), GremlinRenderer::new);
         EntityRendererRegistry.register(EntityRegistry.OPTIMUSPRIME.get(), OptimusPrimeRenderer::new);
+        EntityRendererRegistry.register(EntityRegistry.INVERTED_CUBES.get(), InvertedCubesRenderer::new);
         EntityRegistry.MESH_TESTS.forEach(type -> EntityRendererRegistry.register(type.get(), MeshTestRenderer::new));
         EntityRendererRegistry.register(EntityType.CREEPER, CreeperRenderer::new);
         BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.STARGATE.get(), RenderType.translucent());

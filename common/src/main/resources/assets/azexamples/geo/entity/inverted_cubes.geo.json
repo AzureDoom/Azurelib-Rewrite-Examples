@@ -1,0 +1,371 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.inverted_cubes",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 3,
+				"visible_bounds_offset": [
+					0,
+					0.5,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "bb_main",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-2,
+								12,
+								-2
+							],
+							"size": [
+								4,
+								4,
+								4
+							],
+							"uv": [
+								32,
+								0
+							],
+							"azurelib:invert_faces": true
+						}
+					]
+				},
+				{
+					"name": "control",
+					"pivot": [
+						24,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								20,
+								0,
+								-4
+							],
+							"size": [
+								8,
+								8,
+								8
+							],
+							"uv": [
+								0,
+								0
+							]
+						}
+					]
+				},
+				{
+					"name": "inverted_box_uv",
+					"pivot": [
+						12,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								8,
+								0,
+								-4
+							],
+							"size": [
+								8,
+								8,
+								8
+							],
+							"uv": [
+								0,
+								0
+							],
+							"azurelib:invert_faces": true
+						}
+					]
+				},
+				{
+					"name": "inverted_room",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-4,
+								0,
+								-4
+							],
+							"size": [
+								8,
+								8,
+								8
+							],
+							"uv": {
+								"east": {
+									"uv": [
+										0,
+										8
+									],
+									"uv_size": [
+										8,
+										8
+									]
+								},
+								"south": {
+									"uv": [
+										24,
+										8
+									],
+									"uv_size": [
+										8,
+										8
+									]
+								},
+								"west": {
+									"uv": [
+										16,
+										8
+									],
+									"uv_size": [
+										8,
+										8
+									]
+								},
+								"up": {
+									"uv": [
+										8,
+										0
+									],
+									"uv_size": [
+										8,
+										8
+									]
+								},
+								"down": {
+									"uv": [
+										16,
+										0
+									],
+									"uv_size": [
+										8,
+										8
+									]
+								}
+							},
+							"azurelib:invert_faces": true
+						}
+					]
+				},
+				{
+					"name": "inverted_rotated_inflated",
+					"pivot": [
+						-12,
+						4,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-16,
+								0,
+								-4
+							],
+							"size": [
+								8,
+								8,
+								8
+							],
+							"inflate": 0.5,
+							"pivot": [
+								-12,
+								4,
+								0
+							],
+							"rotation": [
+								0,
+								-22.5,
+								0
+							],
+							"uv": [
+								0,
+								0
+							],
+							"azurelib:invert_faces": true
+						}
+					]
+				},
+				{
+					"name": "inverted_mirrored",
+					"pivot": [
+						-24,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-28,
+								0,
+								-4
+							],
+							"size": [
+								8,
+								8,
+								8
+							],
+							"uv": [
+								0,
+								0
+							],
+							"mirror": true,
+							"azurelib:invert_faces": true
+						}
+					]
+				},
+				{
+					"name": "inverted_flat",
+					"pivot": [
+						0,
+						4,
+						16
+					],
+					"cubes": [
+						{
+							"origin": [
+								-4,
+								4,
+								12
+							],
+							"size": [
+								8,
+								0,
+								8
+							],
+							"uv": {
+								"up": {
+									"uv": [
+										8,
+										0
+									],
+									"uv_size": [
+										8,
+										8
+									]
+								},
+								"down": {
+									"uv": [
+										16,
+										0
+									],
+									"uv_size": [
+										8,
+										8
+									]
+								}
+							},
+							"azurelib:invert_faces": true
+						}
+					]
+				},
+				{
+					"name": "legacy_negative_size",
+					"pivot": [
+						0,
+						4,
+						-16
+					],
+					"cubes": [
+						{
+							"origin": [
+								4,
+								0,
+								-20
+							],
+							"size": [
+								-8,
+								8,
+								8
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										8,
+										8
+									],
+									"uv_size": [
+										8,
+										8
+									]
+								},
+								"east": {
+									"uv": [
+										0,
+										8
+									],
+									"uv_size": [
+										8,
+										8
+									]
+								},
+								"south": {
+									"uv": [
+										24,
+										8
+									],
+									"uv_size": [
+										8,
+										8
+									]
+								},
+								"west": {
+									"uv": [
+										16,
+										8
+									],
+									"uv_size": [
+										8,
+										8
+									]
+								},
+								"up": {
+									"uv": [
+										8,
+										0
+									],
+									"uv_size": [
+										8,
+										8
+									]
+								},
+								"down": {
+									"uv": [
+										16,
+										0
+									],
+									"uv_size": [
+										8,
+										8
+									]
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

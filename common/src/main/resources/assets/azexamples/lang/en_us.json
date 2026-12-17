@@ -41,5 +41,7 @@
   "entity.azexamples.mesh_test_copies": "Mesh Test: Model Copies",
   "item.azexamples.mesh_test_copies_spawn_egg": "Mesh Test: Model Copies Spawn Egg",
   "entity.azexamples.mesh_test_animated_owner": "Mesh Test: Skinned Mesh on Animated Bone",
-  "item.azexamples.mesh_test_animated_owner_spawn_egg": "Mesh Test: Skinned Mesh on Animated Bone Spawn Egg"
+  "item.azexamples.mesh_test_animated_owner_spawn_egg": "Mesh Test: Skinned Mesh on Animated Bone Spawn Egg",
+  "entity.azexamples.inverted_cubes": "Inverted Cubes",
+  "item.azexamples.inverted_cubes_spawn_egg": "Inverted Cubes Spawn Egg"
 }

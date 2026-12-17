@@ -56,6 +56,10 @@ public final class FabricLibMod implements ModInitializer {
             EntityRegistry.OPTIMUSPRIME.get(),
             Mob.createMobAttributes()
         );
+        FabricDefaultAttributeRegistry.register(
+            EntityRegistry.INVERTED_CUBES.get(),
+            Mob.createMobAttributes()
+        );
         EntityRegistry.MESH_TESTS.forEach(
             type -> FabricDefaultAttributeRegistry.register(type.get(), Mob.createMobAttributes())
         );

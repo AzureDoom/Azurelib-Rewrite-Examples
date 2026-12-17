@@ -91,6 +91,7 @@ public final class NeoForgeMod {
         event.put(EntityRegistry.MARINE.get(), Mob.createMobAttributes().build());
         event.put(EntityRegistry.GREMLIN.get(), Mob.createMobAttributes().build());
         event.put(EntityRegistry.OPTIMUSPRIME.get(), Mob.createMobAttributes().build());
+        event.put(EntityRegistry.INVERTED_CUBES.get(), Mob.createMobAttributes().build());
         EntityRegistry.MESH_TESTS.forEach(type -> event.put(type.get(), Mob.createMobAttributes().build()));
     }
 }

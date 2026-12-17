@@ -20,6 +20,7 @@ import mod.azure.azexamples.blocks.jukebox.JukeboxResonatorRenderer;
 import mod.azure.azexamples.entities.creeper.CreeperRenderer;
 import mod.azure.azexamples.entities.doomhunter.DoomHunterRenderer;
 import mod.azure.azexamples.entities.gremlin.GremlinRenderer;
+import mod.azure.azexamples.entities.invertedcubes.InvertedCubesRenderer;
 import mod.azure.azexamples.entities.juravenator.JuravenatorRenderer;
 import mod.azure.azexamples.entities.manul.ManulRenderer;
 import mod.azure.azexamples.entities.marauder.MarauderRenderer;
@@ -72,6 +73,7 @@ public class NeoForgeClientMod {
         event.registerEntityRenderer(EntityRegistry.MARINE.get(), MarineRenderer::new);
         event.registerEntityRenderer(EntityRegistry.GREMLIN.get(), GremlinRenderer::new);
         event.registerEntityRenderer(EntityRegistry.OPTIMUSPRIME.get(), OptimusPrimeRenderer::new);
+        event.registerEntityRenderer(EntityRegistry.INVERTED_CUBES.get(), InvertedCubesRenderer::new);
         EntityRegistry.MESH_TESTS.forEach(type -> event.registerEntityRenderer(type.get(), MeshTestRenderer::new));
         event.registerBlockEntityRenderer(
             EntityRegistry.STARGATE_BLOCK_ENTITY.get(),
