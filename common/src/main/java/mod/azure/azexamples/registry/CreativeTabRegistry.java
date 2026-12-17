@@ -79,6 +79,7 @@ public class CreativeTabRegistry {
         items.add(ItemRegistry.MARINE_SPAWN_EGG);
         items.add(ItemRegistry.GREMLIN_SPAWN_EGG);
         items.add(ItemRegistry.OPTIMUSPRIME_SPAWN_EGG);
+        items.add(ItemRegistry.INVERTED_CUBES_SPAWN_EGG);
 
         items.addAll(ItemRegistry.MESH_TEST_SPAWN_EGGS);
 

@@ -19,6 +19,7 @@ import mod.azure.azexamples.blocks.blockentity.StargateBlockEntity;
 import mod.azure.azexamples.entities.SilencedEntityTypeBuilder;
 import mod.azure.azexamples.entities.doomhunter.DoomHunterEntity;
 import mod.azure.azexamples.entities.gremlin.GremlinEntity;
+import mod.azure.azexamples.entities.invertedcubes.InvertedCubesEntity;
 import mod.azure.azexamples.entities.juravenator.JuravenatorEntity;
 import mod.azure.azexamples.entities.manul.ManulEntity;
 import mod.azure.azexamples.entities.marauder.MarauderEntity;
@@ -99,6 +100,14 @@ public class EntityRegistry {
         MobCategory.MONSTER,
         3.0f,
         7.0f
+    );
+
+    public static final Supplier<EntityType<InvertedCubesEntity>> INVERTED_CUBES = registerEntity(
+        "inverted_cubes",
+        InvertedCubesEntity::new,
+        MobCategory.MISC,
+        1.0f,
+        1.0f
     );
 
     /**

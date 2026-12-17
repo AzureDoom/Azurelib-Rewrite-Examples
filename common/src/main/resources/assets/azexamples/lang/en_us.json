@@ -41,5 +41,7 @@
   "message.azexamples.stargate.idle": "Stargate: Idle (single looping animation)",
   "message.azexamples.stargate.dial": "Stargate: Dialing (sequence, per-stage reverse, ping-pong)",
   "message.azexamples.stargate.shutdown": "Stargate: Shutting down (controller reverse)",
-  "message.azexamples.stargate.jam": "Stargate: Jammed (freeze on frame)"
+  "message.azexamples.stargate.jam": "Stargate: Jammed (freeze on frame)",
+  "entity.azexamples.inverted_cubes": "Inverted Cubes",
+  "item.azexamples.inverted_cubes_spawn_egg": "Inverted Cubes Spawn Egg"
 }

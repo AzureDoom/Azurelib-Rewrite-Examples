@@ -126,6 +126,12 @@ public class ItemRegistry {
         )
         .toList();
 
+    public static final Supplier<SpawnEggItem> INVERTED_CUBES_SPAWN_EGG =
+        AzExampleServices.COMMON_REGISTRY.registerSpawnEgg(
+            "inverted_cubes_spawn_egg",
+            EntityRegistry.INVERTED_CUBES
+        );
+
     /**
      * Registers a new Item.
      *
