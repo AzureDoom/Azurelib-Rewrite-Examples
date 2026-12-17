@@ -73,8 +73,8 @@ public class EntityRegistry {
         "juravenator",
         JuravenatorEntity::new,
         MobCategory.MONSTER,
-        3.0f,
-        7.0f
+        1.3f,
+        3.0f
     );
 
     public static final Supplier<EntityType<MarineEntity>> MARINE = registerEntity(
