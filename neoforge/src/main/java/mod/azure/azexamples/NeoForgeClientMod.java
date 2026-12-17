@@ -1,6 +1,6 @@
 package mod.azure.azexamples;
 
-import mod.azure.azexamples.entities.meshtest.MeshTestRenderer;
+import mod.azure.azexamples.entities.creeper.CreeperRenderer;
 import mod.azure.azurelib.render.armor.AzArmorRendererRegistry;
 import mod.azure.azurelib.render.item.AzItemRendererRegistry;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
@@ -12,6 +12,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -20,6 +21,9 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
+
+import java.util.Objects;
 
 import mod.azure.azexamples.blocks.StargateBlockItemRenderer;
 import mod.azure.azexamples.blocks.blockentity.StargateBlockRenderer;
@@ -30,6 +34,7 @@ import mod.azure.azexamples.entities.juravenator.JuravenatorRenderer;
 import mod.azure.azexamples.entities.manul.ManulRenderer;
 import mod.azure.azexamples.entities.marauder.MarauderRenderer;
 import mod.azure.azexamples.entities.marine.MarineRenderer;
+import mod.azure.azexamples.entities.meshtest.MeshTestRenderer;
 import mod.azure.azexamples.entities.optimusprime.OptimusPrimeRenderer;
 import mod.azure.azexamples.items.PistolRenderer;
 import mod.azure.azexamples.items.armors.DoomicornArmorRenderer;
@@ -39,9 +44,6 @@ import mod.azure.azexamples.items.netheritereplace.armor.NetheriteArmorRenderer;
 import mod.azure.azexamples.registry.BlockRegistry;
 import mod.azure.azexamples.registry.EntityRegistry;
 import mod.azure.azexamples.registry.ItemRegistry;
-import net.neoforged.neoforge.registries.RegisterEvent;
-
-import java.util.Objects;
 
 @EventBusSubscriber(modid = CommonStrings.MOD_ID, value = Dist.CLIENT)
 public class NeoForgeClientMod {
@@ -82,42 +84,42 @@ public class NeoForgeClientMod {
             registerEntityRenderer(EntityRegistry.OPTIMUSPRIME.get(), OptimusPrimeRenderer::new);
 
             EntityRegistry.MESH_TESTS.forEach(
-                    type -> registerEntityRenderer(type.get(), MeshTestRenderer::new)
+                type -> registerEntityRenderer(type.get(), MeshTestRenderer::new)
             );
         }
 
         if (event.getRegistryKey().equals(ClientRegistries.BLOCK_ENTITY_RENDERER)) {
             registerBlockRenderer(
-                    EntityRegistry.STARGATE_BLOCK_ENTITY.get(),
-                    ctx -> new StargateBlockRenderer()
+                EntityRegistry.STARGATE_BLOCK_ENTITY.get(),
+                ctx -> new StargateBlockRenderer()
             );
 
             registerBlockRenderer(
-                    BlockEntityTypes.JUKEBOX,
-                    ctx -> new JukeboxResonatorRenderer()
+                BlockEntityTypes.JUKEBOX,
+                ctx -> new JukeboxResonatorRenderer()
             );
         }
     }
 
     private static <T extends Entity> void registerEntityRenderer(
-            EntityType<? extends T> type,
-            EntityRendererProvider<T> provider
+        EntityType<? extends T> type,
+        EntityRendererProvider<T> provider
     ) {
         Registry.register(
-                BuiltInClientRegistries.ENTITY_RENDERER,
-                Objects.requireNonNull(BuiltInRegistries.ENTITY_TYPE.getKey(type)),
-                (EntityRendererProvider<T>) provider::create
+            BuiltInClientRegistries.ENTITY_RENDERER,
+            Objects.requireNonNull(BuiltInRegistries.ENTITY_TYPE.getKey(type)),
+            (EntityRendererProvider<T>) provider::create
         );
     }
 
     private static <T extends BlockEntity, S extends BlockEntityRenderState> void registerBlockRenderer(
-            BlockEntityType<? extends T> type,
-            BlockEntityRendererProvider<T, S> provider
+        BlockEntityType<? extends T> type,
+        BlockEntityRendererProvider<T, S> provider
     ) {
         Registry.register(
-                BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
-                Objects.requireNonNull(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type)),
-                (BlockEntityRendererProvider<T, S>) provider::create
+            BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+            Objects.requireNonNull(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type)),
+            (BlockEntityRendererProvider<T, S>) provider::create
         );
     }
 }

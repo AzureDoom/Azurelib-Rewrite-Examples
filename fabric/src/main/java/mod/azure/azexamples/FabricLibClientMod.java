@@ -82,24 +82,24 @@ public class FabricLibClientMod implements ClientModInitializer {
     }
 
     private static <T extends Entity> void registerEntityRenderer(
-            EntityType<? extends T> type,
-            EntityRendererProvider<T> provider
+        EntityType<? extends T> type,
+        EntityRendererProvider<T> provider
     ) {
         Registry.register(
-                BuiltInClientRegistries.ENTITY_RENDERER,
-                Objects.requireNonNull(BuiltInRegistries.ENTITY_TYPE.getKey(type)),
-                (EntityRendererProvider<T>) provider::create
+            BuiltInClientRegistries.ENTITY_RENDERER,
+            Objects.requireNonNull(BuiltInRegistries.ENTITY_TYPE.getKey(type)),
+            (EntityRendererProvider<T>) provider::create
         );
     }
 
     private static <T extends BlockEntity, S extends BlockEntityRenderState> void registerBlockRenderer(
-            BlockEntityType<? extends T> type,
-            BlockEntityRendererProvider<T, S> provider
+        BlockEntityType<? extends T> type,
+        BlockEntityRendererProvider<T, S> provider
     ) {
         Registry.register(
-                BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
-                Objects.requireNonNull(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type)),
-                (BlockEntityRendererProvider<T, S>) provider::create
+            BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+            Objects.requireNonNull(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type)),
+            (BlockEntityRendererProvider<T, S>) provider::create
         );
     }
 }
