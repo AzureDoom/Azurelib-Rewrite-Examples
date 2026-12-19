@@ -11,6 +11,7 @@ import java.util.Locale;
 import mod.azure.azexamples.CommonMod;
 import mod.azure.azexamples.CommonStrings;
 import mod.azure.azexamples.entities.doomhunter.DoomHunterEntity;
+import mod.azure.azexamples.entities.emissivetest.EmissiveTestEntity;
 import mod.azure.azexamples.entities.gremlin.GremlinEntity;
 import mod.azure.azexamples.entities.juravenator.JuravenatorEntity;
 import mod.azure.azexamples.entities.manul.ManulEntity;
@@ -41,6 +42,8 @@ public final class EntityRegistry {
         for (MeshTestVariant variant : MeshTestVariant.values()) {
             addMeshTest(variant);
         }
+        add(EmissiveTestEntity.class, "emissive_test", 0x444444, 0xFFCC44);
+        add(EmissiveTestEntity.Animated.class, "emissive_test_animated", 0x444444, 0x44DDFF);
     }
 
     private EntityRegistry() {}

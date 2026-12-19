@@ -31,3 +31,5 @@ entity.azexamples.mesh_test_copies.name=Mesh Test: Model Copies",
 item.azexamples.mesh_test_copies_spawn_egg.name=Mesh Test: Model Copies Spawn Egg
 entity.azexamples.mesh_test_animated_owner.name=Mesh Test: Skinned Mesh on Animated Bone
 item.azexamples.mesh_test_animated_owner_spawn_egg.name=Mesh Test: Skinned Mesh on Animated Bone Spawn Egg
+entity.azexamples.emissive_test.name=Emissive Test: Static
+entity.azexamples.emissive_test_animated.name=Emissive Test: Animated

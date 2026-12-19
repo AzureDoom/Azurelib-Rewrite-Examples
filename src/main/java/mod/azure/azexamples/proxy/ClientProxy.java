@@ -17,6 +17,8 @@ import mod.azure.azexamples.blocks.jukebox.JukeboxResonatorRenderer;
 import mod.azure.azexamples.entities.creeper.CreeperRenderer;
 import mod.azure.azexamples.entities.doomhunter.DoomHunterEntity;
 import mod.azure.azexamples.entities.doomhunter.DoomHunterRenderer;
+import mod.azure.azexamples.entities.emissivetest.EmissiveTestEntity;
+import mod.azure.azexamples.entities.emissivetest.EmissiveTestRenderer;
 import mod.azure.azexamples.entities.gremlin.GremlinEntity;
 import mod.azure.azexamples.entities.gremlin.GremlinRenderer;
 import mod.azure.azexamples.entities.juravenator.JuravenatorEntity;
@@ -53,6 +55,8 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(GremlinEntity.class, GremlinRenderer::new);
         RenderingRegistry.registerEntityRenderingHandler(OptimusPrimeEntity.class, OptimusPrimeRenderer::new);
         RenderingRegistry.registerEntityRenderingHandler(EntityCreeper.class, CreeperRenderer::new);
+        RenderingRegistry.registerEntityRenderingHandler(EmissiveTestEntity.class, EmissiveTestRenderer::new);
+        RenderingRegistry.registerEntityRenderingHandler(EmissiveTestEntity.Animated.class, EmissiveTestRenderer::new);
         for (MeshTestVariant variant : MeshTestVariant.values()) {
             RenderingRegistry.registerEntityRenderingHandler(
                 EntityRegistry.meshTestClass(variant),
