@@ -1,11 +1,13 @@
 package mod.azure.azexamples.blocks;
 
 import mod.azure.azurelib.platform.mc.Mc;
+import mod.azure.azurelib.platform.mc.McClient;
 import net.minecraft.block.BlockWithBlockEntity;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.mob.player.PlayerEntity;
 import net.minecraft.world.World;
+import net.ornithemc.osl.localization.api.L10n;
 
 import java.util.Random;
 
@@ -36,7 +38,7 @@ public class StargateBlock extends BlockWithBlockEntity {
     }
 
     @Override
-    public boolean isSolidRender() {
+    public boolean isSolid() {
         return false;
     }
 
@@ -51,7 +53,7 @@ public class StargateBlock extends BlockWithBlockEntity {
             int next = StargateBlockEntity.Mode.byId(world.getBlockMetadata(x, y, z)).next().ordinal();
             if (world.setBlockMetadataQuietly(x, y, z, next)) {
                 world.notifyBlockChanged(x, y, z);
-                player.addMessage(StargateBlockEntity.Mode.byId(next).translationKey());
+                McClient.mc().gui.addChatMessage(L10n.get(StargateBlockEntity.Mode.byId(next).translationKey()));
             }
         }
 

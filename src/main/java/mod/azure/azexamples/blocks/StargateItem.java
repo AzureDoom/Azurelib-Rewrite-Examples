@@ -12,10 +12,10 @@ import mod.azure.azexamples.registry.BlockRegistry;
 /**
  * The stargate's item: a plain item that places the block.
  * <p>
- * Why not a block item: Beta only creates block items for the vanilla blocks that exist when its block class first
+ * Why not a block item: Alpha only creates block items for the vanilla blocks that exist when its block class first
  * loads, so a mod block has no item of its own. A plain item that places the block also takes the same AzureLib
  * rendering path as the pistol and diamond sword (GUI, first and third person, with its {@code display} transforms)
- * instead of Beta's 3D block-item path.
+ * instead of Alpha's 3D block-item path.
  */
 public class StargateItem extends Item {
 

@@ -12,7 +12,7 @@ public class PistolItem extends Item {
 
     public PistolItem(int id) {
         super(id);
-        this.setMaxStackSize(1);
+        this.maxStackSize = 1;
         this.dispatcher = new PistolAnimationDispatcher();
     }
 

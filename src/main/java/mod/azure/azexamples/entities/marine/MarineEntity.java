@@ -31,7 +31,7 @@ public class MarineEntity extends AnimalEntity implements AzEquipmentHolder {
             return super.interact(player);
         }
 
-        // Beta armor types:
+        // Alpha armor types:
         // 0 = helmet, 1 = chestplate, 2 = leggings, 3 = boots
         //
         // AzureLib equipment:
@@ -41,7 +41,7 @@ public class MarineEntity extends AnimalEntity implements AzEquipmentHolder {
         int slot = armorType >= 0 ? 4 - armorType : 0;
 
         this.equipment[slot] = new ItemStack(
-            Mc.item(stack),
+            Mc.itemId(Mc.item(stack)),
             1,
             Mc.damage(stack)
         );

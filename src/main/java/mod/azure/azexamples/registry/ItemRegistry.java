@@ -18,7 +18,6 @@ import mod.azure.azexamples.items.PistolItem;
 import mod.azure.azexamples.items.armors.DoomicornArmor;
 import mod.azure.azexamples.items.gunwitharm.GunWithArmItem;
 import mod.azure.azexamples.items.spawnegg.ExampleSpawnEggItem;
-import mod.azure.azexamples.platform.ExMc;
 
 /**
  * The examples' items, registered through OSL's Items API.
@@ -58,7 +57,7 @@ public final class ItemRegistry {
         PISTOL = register("pistol", new PistolItem(Item.AUTO_ASSIGN_ID));
         PEACEMAKER = register("peacemaker", new GunWithArmItem(Item.AUTO_ASSIGN_ID));
         STARGATE = register("stargate", new StargateItem(Item.AUTO_ASSIGN_ID));
-        // Beta armor slots: 0 helmet, 1 chestplate, 2 leggings, 3 boots.
+        // Alpha armor slots: 0 helmet, 1 chestplate, 2 leggings, 3 boots.
         DOOMICORN_HELMET = register("doomicorn_helmet", new DoomicornArmor(Item.AUTO_ASSIGN_ID, 0));
         DOOMICORN_CHESTPLATE = register("doomicorn_chestplate", new DoomicornArmor(Item.AUTO_ASSIGN_ID, 1));
         DOOMICORN_LEGGINGS = register("doomicorn_leggings", new DoomicornArmor(Item.AUTO_ASSIGN_ID, 2));
@@ -94,11 +93,10 @@ public final class ItemRegistry {
         action.run();
     }
 
-    /** Registers the item under {@code azexamples:<name>} and gives it the {@code item.azexamples.<name>} name key. */
+    /** Registers the item under {@code azexamples:<name>}. */
     private static <T extends Item> T register(String name, T item) {
         net.ornithemc.osl.items.api.ItemRegistry.register(NamespacedIdentifiers.from(CommonStrings.MOD_ID, name), item);
         LOGGER.info("{}:{} -> item id {}", CommonStrings.MOD_ID, name, Mc.itemId(item));
-        ExMc.name(item, name);
         return item;
     }
 }

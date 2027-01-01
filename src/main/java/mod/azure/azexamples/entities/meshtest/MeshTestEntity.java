@@ -7,15 +7,15 @@ import net.minecraft.world.World;
 
 /**
  * A stationary entity that shows one {@link MeshTestVariant}. Right-click it to switch to the variant's next animation;
- * the choice is synced, so it only affects this entity.
+ * the choice only affects this entity.
  */
 public class MeshTestEntity extends MobEntity {
-
-    private static final int ANIMATION_WATCHER_ID = 20;
 
     private static final String ANIMATION_TAG = "MeshTestAnimation";
 
     private final MeshTestVariant variant;
+
+    private int animation;
 
     public MeshTestEntity(World world, MeshTestVariant variant) {
         super(world);
@@ -81,18 +81,11 @@ public class MeshTestEntity extends MobEntity {
     }
 
     private int getAnimation() {
-        return this.syncedData.getInt(ANIMATION_WATCHER_ID);
+        return this.animation;
     }
 
     private void setAnimation(int index) {
-        this.syncedData.update(ANIMATION_WATCHER_ID, Integer.valueOf(index));
-    }
-
-    @Override
-    protected void registerSyncedData() {
-        super.registerSyncedData();
-        // Runs inside the Entity constructor, before variant is assigned, so only register the default here.
-        this.syncedData.register(ANIMATION_WATCHER_ID, 0);
+        this.animation = index;
     }
 
     @Override
@@ -135,10 +128,5 @@ public class MeshTestEntity extends MobEntity {
         if (compound.contains(ANIMATION_TAG)) {
             setAnimation(Math.floorMod(compound.getInt(ANIMATION_TAG), variant.animationCount()));
         }
-    }
-
-    @Override
-    protected boolean canDespawn() {
-        return false;
     }
 }

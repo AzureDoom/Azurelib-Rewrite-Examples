@@ -18,7 +18,7 @@ import mod.azure.azexamples.registry.ItemRegistry;
  * Blocks and items must not be created here: this can run before OSL has set up its synced block and item registries,
  * and the first touch of {@code Block} or {@code Item} would then crash. They are created in OSL's register events
  * instead. Entity and block entity classes don't touch either, so they are registered directly. Their names are legacy
- * Beta names, which OSL converts to namespaced ids itself, so they use {@code _} rather than {@code :}.
+ * Alpha names, which OSL converts to namespaced ids itself, so they use {@code _} rather than {@code :}.
  */
 public final class ExamplesMod implements ModInitializer {
 

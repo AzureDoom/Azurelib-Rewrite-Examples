@@ -16,7 +16,6 @@ public class OptimusPrimeEntity extends MobEntity {
         super(world);
         this.setSize(3.0F, 7.0F);
         this.animationDispatcher = new OptimusPrimeAnimationDispatcher(this);
-        this.ignoreCameraFrustum = true;
     }
 
     @Override
@@ -26,11 +25,6 @@ public class OptimusPrimeEntity extends MobEntity {
         if (!world.isMultiplayer) {
             updateAnimations();
         }
-    }
-
-    @Override
-    protected boolean canDespawn() {
-        return false;
     }
 
     public void updateAnimations() {

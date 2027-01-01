@@ -37,7 +37,7 @@ public class CreeperRenderer extends AzEntityRenderer<CreeperEntity> {
     private static void doSwellOverlay(AzRendererPipelineContext<UUID, CreeperEntity> contextPipeline) {
         CreeperEntity entity = contextPipeline.animatable();
         float partialTick = contextPipeline.partialTick();
-        float swelling = CreeperFuseTracker.swelling(entity, partialTick);
+        float swelling = entity.getFuse(partialTick);
 
         float wobble = 1 + Mth.sin(swelling * 100f) * swelling * 0.01f;
         float grow = (float) Math.pow(Mth.clamp(swelling, 0f, 1f), 3);

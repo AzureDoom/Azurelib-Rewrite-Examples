@@ -9,6 +9,7 @@ import mod.azure.azurelib.animation.dispatch.command.AzCommand;
 import mod.azure.azurelib.animation.impl.AzEntityAnimator;
 import mod.azure.azurelib.animation.play_behavior.AzPlayBehaviors;
 import mod.azure.azurelib.core.molang.MolangScope;
+import mod.azure.azurelib.platform.mc.Mc;
 import mod.azure.azurelib.util.ResourceLocation;
 import mod.azure.azurelib.util.math.Mth;
 import org.jetbrains.annotations.NotNull;
@@ -143,7 +144,7 @@ public class MarineAnimator extends AzEntityAnimator<MarineEntity> {
         MolangScope scope = context().molangScope();
 
         // Input that changes every frame.
-        scope.set("v.aiming", animatable.getDisplayItemInHand() == null ? 0 : 1);
+        scope.set("v.aiming", Mc.heldItem(animatable) == null ? 0 : 1);
 
         // Input set once and then left alone: offsets the jitter so a squad doesn't shake in sync.
         if (!scope.isSet("v.seed")) {
@@ -166,7 +167,7 @@ public class MarineAnimator extends AzEntityAnimator<MarineEntity> {
         (walking ? WALK : IDLE).sendForEntity(animatable);
 
         // Arms: aim while holding something. Only the edges send a fade, since a new fade replaces a running one.
-        boolean aiming = animatable.getDisplayItemInHand() != null;
+        boolean aiming = Mc.heldItem(animatable) != null;
 
         if (lastAiming == null) {
             if (aiming) {

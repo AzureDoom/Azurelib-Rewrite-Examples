@@ -9,7 +9,7 @@ import mod.azure.azexamples.CommonMod;
 import mod.azure.azexamples.items.DoomArmorBoneProvider;
 
 /**
- * Replaces the vanilla diamond armor's look (Beta has no netherite).
+ * Replaces the vanilla diamond armor's look (Alpha has no netherite).
  */
 public class DiamondArmorRenderer extends AzArmorRenderer {
 

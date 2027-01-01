@@ -19,7 +19,7 @@ import mod.azure.azexamples.entities.optimusprime.OptimusPrimeEntity;
 
 /**
  * The examples' entities, registered from {@link mod.azure.azexamples.ExamplesMod} with network ids taken in this order
- * from {@link ExamplesIds#FIRST_ENTITY}. Beta has no spawn eggs, so {@link ItemRegistry} creates an
+ * from {@link ExamplesIds#FIRST_ENTITY}. Alpha has no spawn eggs, so {@link ItemRegistry} creates an
  * {@link mod.azure.azexamples.items.spawnegg.ExampleSpawnEggItem} for each entry below.
  */
 public final class EntityRegistry {

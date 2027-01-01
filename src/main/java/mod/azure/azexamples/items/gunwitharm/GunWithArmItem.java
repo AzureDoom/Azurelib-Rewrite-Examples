@@ -27,7 +27,7 @@ public class GunWithArmItem extends Item {
 
     public GunWithArmItem(int id) {
         super(id);
-        this.setMaxStackSize(1);
+        this.maxStackSize = 1;
         this.dispatcher = new GunWithArmDispatcher();
     }
 
@@ -69,7 +69,7 @@ public class GunWithArmItem extends Item {
     /** The closest living entity on the player's line of sight, stopping at the first solid block. */
     private static MobEntity raycastEntity(World world, PlayerEntity player, double range) {
         double sx = Mc.x(player);
-        // A Beta player's y is its eye position (the bounding box sits yOffset below it).
+        // An Alpha player's y is its eye position (the bounding box sits yOffset below it).
         double sy = Mc.y(player);
         double sz = Mc.z(player);
         float yaw = (float) Math.toRadians(Mc.yaw(player));

@@ -15,7 +15,7 @@ import mod.azure.azexamples.CommonStrings;
 
 /**
  * The examples' own bridge to Minecraft members that AzureLib's {@link Mc} doesn't cover. Every access is annotated
- * with its MCP (b1.7.3) name; names already confirmed by the AzureLib port are marked {@code (Feather)}.
+ * with its MCP (a1.1.2_01) name; names already confirmed by the AzureLib port are marked {@code (Feather)}.
  */
 public final class ExMc {
 
@@ -47,17 +47,7 @@ public final class ExMc {
     }
 
     public static int eggTextureId() {
-        return Item.EGG.getSprite(0); // MCP: Item.egg, Item.getIconFromDamage (Feather)
-    }
-
-    /** Translation key {@code item.azexamples.<name>}, as in {@code assets/azexamples/lang/en_US.lang}. */
-    public static void name(Item item, String name) {
-        item.setKey(CommonStrings.MOD_ID + "." + name);
-    }
-
-    /** Translation key {@code tile.azexamples.<name>}. */
-    public static void name(Block block, String name) {
-        block.setKey(CommonStrings.MOD_ID + "." + name);
+        return Item.EGG.getSprite(new ItemStack(Item.EGG.id, 1)); // MCP: Item.egg, Item.getIconFromDamage (Feather)
     }
 
     public static Random random(World world) {

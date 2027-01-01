@@ -18,12 +18,6 @@ public class DoomHunterEntity extends MobEntity implements AzHitboxHolder {
     /** Ticks spent firing per burst, counted from the start of the fade-in. */
     private static final int FIRING_TICKS = 80;
 
-    /**
-     * Whether the Doom Hunter is firing. Decided on the server and synced, so every client fades on the same edges and
-     * a client that starts tracking mid-burst snaps to the right state instead of waiting for the next one.
-     */
-    private static final int FIRING = 20;
-
     private static final AzHitboxSet HITBOXES = AzHitboxSet.builder()
 
         .add("eye", h -> h.damageMultiplier(3f).tag("weak_point").tag("critical"))
@@ -183,7 +177,7 @@ public class DoomHunterEntity extends MobEntity implements AzHitboxHolder {
         .maxReach(8f)
         .build();
 
-    private static final int AGGRESSIVE = 20;
+    private boolean firing;
 
     protected final DoomHunterAnimationDispatcher animationDispatcher;
 
@@ -194,50 +188,31 @@ public class DoomHunterEntity extends MobEntity implements AzHitboxHolder {
         super(world);
         this.setSize(3.0F, 7.0F);
         this.animationDispatcher = new DoomHunterAnimationDispatcher(this);
-        this.ignoreCameraFrustum = true;
-    }
-
-    @Override
-    protected void registerSyncedData() {
-        super.registerSyncedData();
-        this.syncedData.register(AGGRESSIVE, (byte) 0);
-        this.syncedData.register(FIRING, (byte) 0);
     }
 
     public boolean isFiring() {
-        return this.syncedData.getByte(FIRING) != 0;
+        return this.firing;
     }
 
     public void setFiring(boolean firing) {
-        if (!this.world.isMultiplayer) {
-            this.syncedData.update(FIRING, (byte) (firing ? 1 : 0));
-        }
+        this.firing = firing;
     }
 
     @Override
     public void tick() {
         super.tick();
-        if (!Mc.isClientSide(this.world)) {
-            this.syncedData.update(AGGRESSIVE, (byte) (this.getLookTarget() != null ? 1 : 0));
-        }
 
-        if (!world.isMultiplayer) {
-            updateAnimations();
-        } else {
+        if (!Mc.isClientSide(this.world)) {
             updateFiringCycle();
+            updateAnimations();
         }
     }
 
     /**
-     * Server-side showcase loop: idle for {@link #IDLE_TICKS}, then fire for {@link #FIRING_TICKS}, forever. Only the
-     * edges change the synced value, so this costs nothing on ticks where the state holds.
+     * Showcase loop: idle for {@link #IDLE_TICKS}, then fire for {@link #FIRING_TICKS}, forever.
      */
     private void updateFiringCycle() {
         setFiring(ticks % (IDLE_TICKS + FIRING_TICKS) >= IDLE_TICKS);
-    }
-
-    public boolean isAggressive() {
-        return this.syncedData.getByte(AGGRESSIVE) != 0;
     }
 
     /**

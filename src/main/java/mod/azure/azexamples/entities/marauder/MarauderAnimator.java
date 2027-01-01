@@ -40,7 +40,7 @@ public class MarauderAnimator extends AzEntityAnimator<MarauderEntity> {
                                 }
 
                                 if (sound.equals("run")) {
-                                    playLocal(marauder, "step.stone" /* Beta has no skeleton step sound */, 1.0F);
+                                    playLocal(marauder, "step.stone" /* Alpha has no skeleton step sound */, 1.0F);
                                 }
 
                                 if (sound.equals("portal")) {

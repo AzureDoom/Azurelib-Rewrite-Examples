@@ -12,6 +12,10 @@ base {
 version = mod_version
 group = maven_group
 
+loom {
+    clientOnlyMinecraftJar()
+}
+
 ploceus {
     setIntermediaryGeneration(2)
 }
@@ -40,20 +44,15 @@ dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
 
-    clientExceptions ploceus.raven(project.client_raven_build, 'client')
-    serverExceptions ploceus.raven(project.server_raven_build, 'server')
-    clientSignatures ploceus.sparrow(project.client_sparrow_build, 'client')
-    serverSignatures ploceus.sparrow(project.server_sparrow_build, 'server')
-    clientNests ploceus.nests(project.client_nests_build, 'client')
-    serverNests ploceus.nests(project.server_nests_build, 'server')
+    exceptions ploceus.raven(project.raven_build)
+    signatures ploceus.sparrow(project.sparrow_build)
+    nests ploceus.nests(project.nests_build)
     mappings ploceus.featherMappings(project.feather_build)
 
     ploceus.dependOsl(project.osl_version)
 
-    // Published from the AzureLib b1.7.3 Ornithe project (`./gradlew publishToMavenLocal` there while developing).
+    // Published from the AzureLib a1.1.2_01 Ornithe project (`./gradlew publishToMavenLocal` there while developing).
     modImplementation "mod.azure.azurelib:azurelib-ornithe-${minecraft_version}:${azurelib_version}"
-    modLocalRuntime "maven.modrinth:wIWtkL0s:MwJWQ1yw"
-    modLocalRuntime "maven.modrinth:LIGlLgiL:waXfar2S"
 
     compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
 }

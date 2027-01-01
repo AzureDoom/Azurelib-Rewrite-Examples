@@ -10,7 +10,7 @@ import net.minecraft.world.World;
 import mod.azure.azexamples.platform.ExMc;
 
 /**
- * A spawn egg for one example entity, spawning it on the clicked face. Beta has no spawn eggs, so every egg reuses the
+ * A spawn egg for one example entity, spawning it on the clicked face. Alpha has no spawn eggs, so every egg reuses the
  * vanilla egg's icon.
  */
 public class ExampleSpawnEggItem extends Item {
@@ -32,7 +32,7 @@ public class ExampleSpawnEggItem extends Item {
 
     // MCP: Item.getIconFromDamage
     @Override
-    public int getSprite(int damage) {
+    public int getSprite(ItemStack stack) {
         return ExMc.eggTextureId();
     }
 

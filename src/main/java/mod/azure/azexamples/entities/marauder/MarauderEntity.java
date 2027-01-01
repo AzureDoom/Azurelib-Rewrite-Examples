@@ -11,9 +11,7 @@ import mod.azure.azexamples.platform.ExMc;
 
 public class MarauderEntity extends MobEntity {
 
-    private static final int SPAWN_TICKS = 20;
-
-    private static final int AGGRESSIVE = 21;
+    private int spawnTicks;
 
     private static final int ATTACK_DELAY_TICKS = 5;
 
@@ -37,13 +35,6 @@ public class MarauderEntity extends MobEntity {
     }
 
     @Override
-    protected void registerSyncedData() {
-        super.registerSyncedData();
-        this.syncedData.register(SPAWN_TICKS, 0);
-        this.syncedData.register(AGGRESSIVE, (byte) 0);
-    }
-
-    @Override
     public void tick() {
         super.tick();
         moveAnalysis.update();
@@ -56,11 +47,8 @@ public class MarauderEntity extends MobEntity {
             this.attackCooldown--;
         }
 
-        // this.syncedData.update(AGGRESSIVE, (byte) (this.walkTarget != null ? 1 : 0));
-
         if (this.getSpawnTicks() < MAX_SPAWN_ANIMATION_TICKS && Mc.isAlive(this)) {
             this.setSpawnTicks(this.getSpawnTicks() + 1);
-            // this.walkTarget = null;
             this.velocityX = 0;
             this.velocityZ = 0;
             this.bodyYaw = 0;
@@ -103,7 +91,7 @@ public class MarauderEntity extends MobEntity {
     }
 
     public boolean isAggressive() {
-        return this.syncedData.getByte(AGGRESSIVE) != 0;
+        return false;
     }
 
     public void updateAnimations() {
@@ -138,11 +126,11 @@ public class MarauderEntity extends MobEntity {
     }
 
     protected void setSpawnTicks(int spawnTicks) {
-        this.syncedData.update(SPAWN_TICKS, spawnTicks);
+        this.spawnTicks = spawnTicks;
     }
 
     public int getSpawnTicks() {
-        return this.syncedData.getInt(SPAWN_TICKS);
+        return this.spawnTicks;
     }
 
     @Override
