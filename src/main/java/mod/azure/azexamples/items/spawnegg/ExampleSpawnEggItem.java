@@ -2,14 +2,14 @@ package mod.azure.azexamples.items.spawnegg;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.client.renderer.texture.IconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.IIcon;
+import net.minecraft.util.Icon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
@@ -25,9 +25,10 @@ import mod.azure.azexamples.registry.EntityRegistry;
 public class ExampleSpawnEggItem extends Item {
 
     @SideOnly(Side.CLIENT)
-    private IIcon overlay;
+    private Icon overlay;
 
-    public ExampleSpawnEggItem() {
+    public ExampleSpawnEggItem(int id) {
+        super(id);
         this.setHasSubtypes(true);
     }
 
@@ -38,12 +39,15 @@ public class ExampleSpawnEggItem extends Item {
     }
 
     @Override
-    public String getItemStackDisplayName(ItemStack stack) {
+    public String getItemDisplayName(ItemStack stack) {
         EntityRegistry.Entry entry = entry(stack);
         String entityName = entry == null
             ? "?"
             : StatCollector.translateToLocal("entity." + CommonStrings.MOD_ID + "." + entry.name + ".name");
-        return StatCollector.translateToLocalFormatted(this.getUnlocalizedName() + ".name", entityName);
+        return StatCollector.translateToLocalFormatted(
+            this.getUnlocalizedName() + ".name",
+            new Object[] { entityName }
+        );
     }
 
     @Override
@@ -102,9 +106,9 @@ public class ExampleSpawnEggItem extends Item {
     @Override
     @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "rawtypes", "unchecked" })
-    public void getSubItems(Item item, CreativeTabs tab, List list) {
+    public void getSubItems(int itemId, CreativeTabs tab, List list) {
         for (int i = 0; i < EntityRegistry.entries().size(); i++) {
-            list.add(new ItemStack(item, 1, i));
+            list.add(new ItemStack(itemId, 1, i));
         }
     }
 
@@ -123,13 +127,13 @@ public class ExampleSpawnEggItem extends Item {
 
     @Override
     @SideOnly(Side.CLIENT)
-    public IIcon getIconFromDamageForRenderPass(int damage, int renderPass) {
+    public Icon getIconFromDamageForRenderPass(int damage, int renderPass) {
         return renderPass > 0 ? this.overlay : this.itemIcon;
     }
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void registerIcons(IIconRegister register) {
+    public void registerIcons(IconRegister register) {
         this.itemIcon = register.registerIcon("spawn_egg");
         this.overlay = register.registerIcon("spawn_egg_overlay");
     }

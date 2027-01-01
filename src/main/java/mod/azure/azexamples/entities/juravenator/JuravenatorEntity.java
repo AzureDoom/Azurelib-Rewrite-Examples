@@ -20,7 +20,7 @@ public class JuravenatorEntity extends EntityMob {
         this.tasks.addTask(0, new EntityAIWander(this, 0.7D));
     }
 
-    /** 1.7.10 mobs only run their task list when this returns true. */
+    /** 1.6.4 mobs only run their task list when this returns true. */
     @Override
     protected boolean isAIEnabled() {
         return true;

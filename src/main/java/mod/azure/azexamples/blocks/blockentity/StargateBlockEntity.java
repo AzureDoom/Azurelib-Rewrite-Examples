@@ -1,15 +1,15 @@
 package mod.azure.azexamples.blocks.blockentity;
 
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.NetworkManager;
-import net.minecraft.network.Packet;
-import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
+import net.minecraft.network.INetworkManager;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.Packet132TileEntityData;
 import net.minecraft.tileentity.TileEntity;
 
 import java.util.Locale;
 
 /**
- * 1.7.10 tile entities tick through {@link #updateEntity()}.
+ * 1.6.4 tile entities tick through {@link #updateEntity()}.
  */
 public class StargateBlockEntity extends TileEntity {
 
@@ -64,7 +64,7 @@ public class StargateBlockEntity extends TileEntity {
         }
 
         mode = mode.next();
-        markDirty();
+        onInventoryChanged();
 
         worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
     }
@@ -86,7 +86,7 @@ public class StargateBlockEntity extends TileEntity {
         NBTTagCompound tag = new NBTTagCompound();
         writeToNBT(tag);
 
-        return new S35PacketUpdateTileEntity(
+        return new Packet132TileEntityData(
             xCoord,
             yCoord,
             zCoord,
@@ -96,8 +96,8 @@ public class StargateBlockEntity extends TileEntity {
     }
 
     @Override
-    public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity packet) {
-        readFromNBT(packet.func_148857_g());
+    public void onDataPacket(INetworkManager net, Packet132TileEntityData packet) {
+        readFromNBT(packet.data);
 
         if (worldObj != null) {
             worldObj.markBlockRangeForRenderUpdate(

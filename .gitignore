@@ -30,3 +30,5 @@ selector.ts
 /logs/
 /SECRET.txt
 /mods/
+
+runs/

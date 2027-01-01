@@ -1,0 +1,50 @@
+{
+  "mappings": {
+    "mod/azure/azexamples/mixins/EntityLivingBaseMixin": {
+      "swingItem": "Lnet/minecraft/entity/EntityLivingBase;func_71038_i()V"
+    },
+    "mod/azure/azexamples/mixins/EntityRendererMixin": {
+      "setupViewBobbing": "Lnet/minecraft/client/renderer/EntityRenderer;func_78475_f(F)V"
+    },
+    "mod/azure/azexamples/mixins/EntityVillagerMixin": {
+      "interact": "Lnet/minecraft/entity/passive/EntityVillager;func_70085_c(Lnet/minecraft/entity/player/EntityPlayer;)Z"
+    },
+    "mod/azure/azexamples/mixins/ItemRendererAccessor": {
+      "itemToRender": "field_78453_b:Lnet/minecraft/item/ItemStack;",
+      "equippedProgress": "field_78454_c:F",
+      "prevEquippedProgress": "field_78451_d:F"
+    },
+    "mod/azure/azexamples/mixins/ItemRendererMixin": {
+      "updateEquippedItem": "Lnet/minecraft/client/renderer/ItemRenderer;func_78441_a()V"
+    },
+    "mod/azure/azexamples/mixins/MinecraftMixin": {
+      "sendClickBlockToController": "Lnet/minecraft/client/Minecraft;func_71399_a(IZ)V",
+      "clickMouse": "Lnet/minecraft/client/Minecraft;func_71402_c(I)V"
+    }
+  },
+  "data": {
+    "searge": {
+      "mod/azure/azexamples/mixins/EntityLivingBaseMixin": {
+        "swingItem": "Lnet/minecraft/entity/EntityLivingBase;func_71038_i()V"
+      },
+      "mod/azure/azexamples/mixins/EntityRendererMixin": {
+        "setupViewBobbing": "Lnet/minecraft/client/renderer/EntityRenderer;func_78475_f(F)V"
+      },
+      "mod/azure/azexamples/mixins/EntityVillagerMixin": {
+        "interact": "Lnet/minecraft/entity/passive/EntityVillager;func_70085_c(Lnet/minecraft/entity/player/EntityPlayer;)Z"
+      },
+      "mod/azure/azexamples/mixins/ItemRendererAccessor": {
+        "itemToRender": "field_78453_b:Lnet/minecraft/item/ItemStack;",
+        "equippedProgress": "field_78454_c:F",
+        "prevEquippedProgress": "field_78451_d:F"
+      },
+      "mod/azure/azexamples/mixins/ItemRendererMixin": {
+        "updateEquippedItem": "Lnet/minecraft/client/renderer/ItemRenderer;func_78441_a()V"
+      },
+      "mod/azure/azexamples/mixins/MinecraftMixin": {
+        "sendClickBlockToController": "Lnet/minecraft/client/Minecraft;func_71399_a(IZ)V",
+        "clickMouse": "Lnet/minecraft/client/Minecraft;func_71402_c(I)V"
+      }
+    }
+  }
+}

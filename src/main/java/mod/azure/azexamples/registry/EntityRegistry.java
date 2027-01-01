@@ -19,7 +19,7 @@ import mod.azure.azexamples.entities.meshtest.MeshTestVariant;
 import mod.azure.azexamples.entities.optimusprime.OptimusPrimeEntity;
 
 /**
- * Entity registration. 1.7.10 only gives spawn eggs to entities with global IDs, so the examples use their own
+ * Entity registration. 1.6.4 only gives spawn eggs to entities with global IDs, so the examples use their own
  * {@link mod.azure.azexamples.items.spawnegg.ExampleSpawnEggItem} (one damage value per entry below).
  */
 public final class EntityRegistry {

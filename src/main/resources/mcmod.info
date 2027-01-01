@@ -2,7 +2,7 @@
   {
     "modid": "${modId}",
     "name": "${modName}",
-    "description": "Examples for the AzureLib 1.7.10 backport.",
+    "description": "Examples for the AzureLib 1.6.4 backport.",
     "version": "${modVersion}",
     "mcversion": "${minecraftVersion}",
     "url": "",

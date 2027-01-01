@@ -8,7 +8,7 @@ import mod.azure.azexamples.entities.marauder.MarauderEntity;
 
 /**
  * Melee attack that waits {@code delayTicksBeforeAttack} ticks once in range, starting the attack animation as the wait
- * begins so the hit lands with the swing. 1.7.10's melee task ({@code EntityAIAttackOnCollide}) keeps its state
+ * begins so the hit lands with the swing. 1.6.4's melee task ({@code EntityAIAttackOnCollide}) keeps its state
  * private, so this is a small self-contained version.
  */
 public class DelayedAttackAI extends EntityAIBase {

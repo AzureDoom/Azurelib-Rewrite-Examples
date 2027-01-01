@@ -23,7 +23,7 @@ public class MeshTestEntity extends EntityLiving {
         this.variant = variant;
 
         if (!world.isRemote) {
-            setAnimation(variant.startAnimation(this.getEntityId()));
+            setAnimation(variant.startAnimation(this.entityId));
         }
     }
 
@@ -106,7 +106,7 @@ public class MeshTestEntity extends EntityLiving {
     }
 
     /**
-     * Called by EntityLiving's (final) interactFirst after the leash check. 1.7.10 has no hands, so there is no
+     * Called by EntityLiving's (final) interactFirst after the leash check. 1.6.4 has no hands, so there is no
      * EnumHand parameter.
      */
     @Override
@@ -132,7 +132,7 @@ public class MeshTestEntity extends EntityLiving {
     public void readEntityFromNBT(NBTTagCompound tag) {
         super.readEntityFromNBT(tag);
 
-        if (tag.hasKey(ANIMATION_TAG, 99)) {
+        if (tag.hasKey(ANIMATION_TAG)) {
             setAnimation(Math.floorMod(tag.getInteger(ANIMATION_TAG), variant.animationCount()));
         }
     }

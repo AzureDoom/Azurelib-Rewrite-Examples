@@ -147,7 +147,7 @@ public class MarineAnimator extends AzEntityAnimator<MarineEntity> {
 
         // Input set once and then left alone: offsets the jitter so a squad doesn't shake in sync.
         if (!scope.isSet("v.seed")) {
-            scope.set("v.seed", animatable.getEntityId() % 7);
+            scope.set("v.seed", animatable.entityId % 7);
         }
     }
 

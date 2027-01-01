@@ -13,29 +13,30 @@ import mod.azure.azexamples.items.gunwitharm.GunWithArmItem;
 public abstract class MinecraftMixin {
 
     @Inject(
-        method = { "func_147115_a" },
+        method = "sendClickBlockToController",
         at = @At("HEAD"),
         cancellable = true
     )
     private void azexamples$handleBlockBreaking(
+        int button,
         boolean leftClick,
         CallbackInfo ci
     ) {
-        if (GunWithArmItem.isUsingGun(Minecraft.getMinecraft().thePlayer)) {
+        if (button == 0 && GunWithArmItem.isUsingGun(Minecraft.getMinecraft().thePlayer)) {
             ci.cancel();
         }
     }
 
     @Inject(
-        method = { "func_147116_af" },
+        method = "clickMouse",
         at = @At("HEAD"),
         cancellable = true
     )
-    private void azexamples$onClickMouse(CallbackInfo ci) {
+    private void azexamples$onClickMouse(int button, CallbackInfo ci) {
         Minecraft mc = Minecraft.getMinecraft();
 
         if (
-            mc.thePlayer != null &&
+            button == 0 && mc.thePlayer != null &&
                 mc.thePlayer.getCurrentEquippedItem() != null &&
                 mc.thePlayer.getCurrentEquippedItem().getItem() instanceof GunWithArmItem
         ) {

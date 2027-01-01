@@ -1,7 +1,8 @@
 package mod.azure.azexamples.blocks.jukebox;
 
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockJukebox;
+import net.minecraft.block.BlockJukeBox;
+import net.minecraft.tileentity.TileEntityRecordPlayer;
 import net.minecraft.util.ResourceLocation;
 
 import mod.azure.azurelib.animation.AzAnimatorConfig;
@@ -26,7 +27,7 @@ import mod.azure.azexamples.CommonStrings;
  * </ul>
  * One animator exists per jukebox, so it can remember the state it saw last frame and only react to changes.
  */
-public class JukeboxResonatorAnimator extends AzBlockAnimator<BlockJukebox.TileEntityJukebox> {
+public class JukeboxResonatorAnimator extends AzBlockAnimator<TileEntityRecordPlayer> {
 
     private static final ResourceLocation ANIMATIONS = CommonMod.modResource(
         "animations/block/resonator.animation.json"
@@ -60,7 +61,7 @@ public class JukeboxResonatorAnimator extends AzBlockAnimator<BlockJukebox.TileE
 
     @Override
     public void registerControllers(
-        AzAnimationControllerContainer<BlockJukebox.TileEntityJukebox> animationControllerContainer
+        AzAnimationControllerContainer<TileEntityRecordPlayer> animationControllerContainer
     ) {
         animationControllerContainer.add(
             AzAnimationController.builder(this, CommonStrings.BASE_CONTROLLER).setTransitionLength(2).build()
@@ -68,24 +69,23 @@ public class JukeboxResonatorAnimator extends AzBlockAnimator<BlockJukebox.TileE
     }
 
     @Override
-    public ResourceLocation getAnimationLocation(BlockJukebox.TileEntityJukebox jukebox) {
+    public ResourceLocation getAnimationLocation(TileEntityRecordPlayer jukebox) {
         return ANIMATIONS;
     }
 
     @Override
-    public void setCustomAnimations(BlockJukebox.TileEntityJukebox jukebox, float partialTicks) {
+    public void setCustomAnimations(TileEntityRecordPlayer jukebox, float partialTicks) {
         super.setCustomAnimations(jukebox, partialTicks);
 
         if (jukebox.getWorldObj() == null) {
             return;
         }
 
-        // 1.12 tile entities have no getBlockState(), so read it from the world. HAS_RECORD is part of the block
-        // state, which every client receives; the record item itself is never synced to clients in 1.12, so
-        // getRecord() would always be empty here.
-        Block block = jukebox.getWorldObj().getBlock(jukebox.xCoord, jukebox.yCoord, jukebox.zCoord);
+        // Metadata is above 0 while a disc is inserted, and every client receives it; the record item itself is never
+        // synced to clients.
+        int blockId = jukebox.getWorldObj().getBlockId(jukebox.xCoord, jukebox.yCoord, jukebox.zCoord);
 
-        if (!(block instanceof BlockJukebox)) {
+        if (!(Block.blocksList[blockId] instanceof BlockJukeBox)) {
             return;
         }
 

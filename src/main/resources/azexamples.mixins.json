@@ -1,17 +1,18 @@
 {
   "required": true,
-  "minVersion": "0.8",
-  "package": "mod.azure.azexamples.mixins",
-  "refmap": "mixins.azexamples.refmap.json",
+  "minVersion": "0.8.7",
   "target": "@env(DEFAULT)",
-  "compatibilityLevel": "JAVA_8",
+  "package": "mod.azure.azexamples.mixins",
+  "compatibilityLevel": "JAVA_7",
+  "refmap": "azexamples.refmap.json",
   "mixins": [
-    "JukeboxBlockMixin",
+    "JukeBoxBlockMixin",
     "EntityLivingBaseMixin",
     "EntityVillagerMixin"
   ],
   "client": [
     "EntityRendererMixin",
+    "ItemRendererAccessor",
     "ItemRendererMixin",
     "MinecraftMixin"
   ],

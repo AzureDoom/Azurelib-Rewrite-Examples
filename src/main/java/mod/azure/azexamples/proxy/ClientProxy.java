@@ -1,10 +1,12 @@
 package mod.azure.azexamples.proxy;
 
+import mod.azure.azexamples.events.ExampleSounds;
+import net.minecraftforge.common.MinecraftForge;
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
-import net.minecraft.block.BlockJukebox;
+import net.minecraft.tileentity.TileEntityRecordPlayer;
 import net.minecraft.entity.monster.EntityCreeper;
-import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 
 import mod.azure.azurelib.render.armor.AzArmorRendererRegistry;
 import mod.azure.azurelib.render.item.AzItemRendererRegistry;
@@ -41,8 +43,13 @@ import mod.azure.azexamples.registry.ItemRegistry;
 public class ClientProxy extends CommonProxy {
 
     @Override
+    public void preInit() {
+        MinecraftForge.EVENT_BUS.register(new ExampleSounds());
+    }
+
+    @Override
     public void init() {
-        // 1.7.10 renderers are instances; Minecraft gives them the RenderManager when they're registered.
+        // 1.6.4 renderers are instances; Minecraft gives them the RenderManager when they're registered.
         RenderingRegistry.registerEntityRenderingHandler(DoomHunterEntity.class, new DoomHunterRenderer());
         RenderingRegistry.registerEntityRenderingHandler(MarauderEntity.class, new MarauderRenderer());
         RenderingRegistry.registerEntityRenderingHandler(ManulEntity.class, new ManulRenderer());
@@ -56,22 +63,22 @@ public class ClientProxy extends CommonProxy {
 
         ClientRegistry.bindTileEntitySpecialRenderer(StargateBlockEntity.class, new StargateBlockRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(
-            BlockJukebox.TileEntityJukebox.class,
+            TileEntityRecordPlayer.class,
             new JukeboxResonatorRenderer()
         );
 
         // These also register Forge IItemRenderers for the items.
-        AzItemRendererRegistry.register(Items.diamond_sword, DiamondSwordRenderer::new);
+        AzItemRendererRegistry.register(Item.swordDiamond, DiamondSwordRenderer::new);
         AzItemRendererRegistry.register(ItemRegistry.PISTOL, PistolRenderer::new);
         AzItemRendererRegistry.register(ItemRegistry.PEACEMAKER, GunWithArmRenderer::new);
         AzItemRendererRegistry.register(BlockRegistry.stargateItem(), StargateBlockItemRenderer::new);
 
         AzArmorRendererRegistry.register(
             DiamondArmorRenderer::new,
-            Items.diamond_helmet,
-            Items.diamond_chestplate,
-            Items.diamond_leggings,
-            Items.diamond_boots
+            Item.helmetDiamond,
+            Item.plateDiamond,
+            Item.legsDiamond,
+            Item.bootsDiamond
         );
         AzArmorRendererRegistry.register(
             DoomicornArmorRenderer::new,

@@ -1,3 +1,157 @@
+import mod.azure.build.Java7ClassFormat
+
 plugins {
-    id 'com.gtnewhorizons.gtnhconvention'
+    id 'java'
+    id 'net.minecraftforge.gradle' version '7.0.40'
+    id 'net.minecraftforge.renamer' version '1.1.8'
+}
+
+group = mod_group
+version = mod_version
+base.archivesName = archives_name
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(8)
+    withSourcesJar()
+}
+
+// FML 1.6.4 reads a mod's classes, mcmod.info and assets from a single folder in dev.
+sourceSets.configureEach {
+    def dir = layout.buildDirectory.dir("sourcesSets/$it.name")
+    it.output.resourcesDir = dir
+    it.java.destinationDirectory = dir
+}
+
+repositories {
+    // Picks up AzureLib from publishToMavenLocal before looking on the AzureDoom maven.
+    mavenLocal {
+        content { includeGroup 'mod.azure.azurelib' }
+    }
+    maven {
+        name = 'AzureDoom'
+        url = 'https://maven.azuredoom.com/mods'
+        content { includeGroup 'mod.azure.azurelib' }
+    }
+    mavenCentral()
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    maven {
+        name = 'Desiderium'
+        url = 'https://maven.desiderium.dev/releases/'
+        content { includeGroup 'dev.desiderium.retro' }
+    }
+}
+
+fgtools {
+    configure('slimelauncher') {
+        version = '0.2.4'
+    }
+}
+
+minecraft {
+    mappings channel: 'snapshot', version: '20130918-1.6.3'
+
+    runs {
+        configureEach {
+            systemProperty 'fml.coreMods.load', 'net.minecraftforge.legacyjavafixer.LoadingPlugin'
+            systemProperty 'retromixin.mixin.configs', "azurelib.mixins.json,${mod_id}.mixins.json"
+            // Dev runs on MCP names, which is what the mixins are written in; the refmap maps to SRG names.
+            systemProperty 'mixin.env.disableRefMap', 'true'
+            jvmArgs '-Dfml.ignoreInvalidMinecraftCertificates=true'
+        }
+
+        register('client') {
+            workingDir = file('runs/main/client/')
+        }
+
+        register('server') {
+            workingDir = file('runs/main/server/')
+        }
+    }
+}
+
+configurations {
+    retroMixin {
+        transitive = false
+    }
+    compileOnly.extendsFrom retroMixin
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+    implementation 'net.minecraftforge:legacyjavafixer:2.0.1'
+    implementation("mod.azure.azurelib:azurelib-forge-${minecraft_version}:${azurelib_version}:dev") {
+        transitive = false
+    }
+    retroMixin "dev.desiderium.retro:retrospectum-mixin:${retrospectum_mixin_version}"
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+}
+
+// Loaded from the mods folder, exactly like in a real instance. It must not also be on the runtime classpath:
+// Retrospectum refuses to start when it finds two copies of Mixin.
+def installRetroMixin = tasks.register('installRetroMixin') {
+    def jars = configurations.retroMixin
+    def targets = ['client', 'server'].collect { file("runs/main/$it/mods") }
+    inputs.files(jars)
+    outputs.dirs(targets)
+    doLast {
+        targets.each { dir ->
+            dir.mkdirs()
+            dir.listFiles().findAll { it.name.startsWith('retrospectum-mixin-') }.each { it.delete() }
+            jars.files.each { jar -> new File(dir, jar.name).bytes = jar.bytes }
+        }
+    }
+}
+
+tasks.named('classes') {
+    dependsOn installRetroMixin
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.fork = true
+    sourceCompatibility = '1.8'
+    targetCompatibility = '1.8'
+}
+
+// Forge 1.6.4's ASM 4.1 can't read Java 8 class files, neither ours nor (through FML's runtime remapper) those of
+// any superclass or interface of a dependent mod. Lambdas are fine in Java 7 class files; the build fails on what isn't.
+tasks.named('compileJava', JavaCompile) {
+    doLast {
+        Java7ClassFormat.convert(destinationDirectory.get().asFile)
+    }
+}
+
+tasks.named('processResources', ProcessResources) {
+    def props = [
+            modId             : mod_id,
+            modName           : mod_name,
+            modVersion        : mod_version,
+            minecraftVersion  : minecraft_version,
+            mod_name          : mod_name,
+            pack_format_number: '1'
+    ]
+    inputs.properties props
+    filesMatching(['mcmod.info', 'pack.mcmeta']) {
+        expand props
+    }
+}
+
+tasks.named('jar', Jar) {
+    archiveClassifier = 'dev'
+    manifest {
+        attributes('MixinConfigs': "${mod_id}.mixins.json")
+    }
+}
+
+renamer.mappings.from minecraft.dependency.toSrgFile
+
+def releaseJar = renamer.classes(tasks.named('jar', Jar)) {
+    map.from minecraft.dependency.toSrgFile
+    archiveClassifier = ''
+}
+
+tasks.named('assemble') {
+    dependsOn releaseJar
 }

@@ -9,14 +9,15 @@ public class PistolItem extends Item {
 
     private final PistolAnimationDispatcher dispatcher;
 
-    public PistolItem() {
+    public PistolItem(int id) {
+        super(id);
         this.setMaxStackSize(1);
         this.dispatcher = new PistolAnimationDispatcher();
     }
 
     @Override
-    public void onUsingTick(ItemStack stack, EntityPlayer player, int count) {
-        super.onUsingTick(stack, player, count);
+    public void onUsingItemTick(ItemStack stack, EntityPlayer player, int count) {
+        super.onUsingItemTick(stack, player, count);
 
         if (!player.worldObj.isRemote) {
             dispatcher.serverFire(player, stack);

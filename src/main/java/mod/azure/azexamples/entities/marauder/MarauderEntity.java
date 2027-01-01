@@ -35,7 +35,7 @@ public class MarauderEntity extends EntityMob {
         this.targetTasks.addTask(2, new EntityAINearestAttackableTarget(this, EntityVillager.class, 0, true));
     }
 
-    /** 1.7.10 mobs only run their task list when this returns true. */
+    /** 1.6.4 mobs only run their task list when this returns true. */
     @Override
     protected boolean isAIEnabled() {
         return true;
@@ -84,7 +84,7 @@ public class MarauderEntity extends EntityMob {
     }
 
     /**
-     * The attack target only exists on the server in 1.7.10, so it is synced to the client through the data watcher.
+     * The attack target only exists on the server in 1.6.4, so it is synced to the client through the data watcher.
      */
     public boolean isAggressive() {
         return this.dataWatcher.getWatchableObjectByte(AGGRESSIVE) != 0;

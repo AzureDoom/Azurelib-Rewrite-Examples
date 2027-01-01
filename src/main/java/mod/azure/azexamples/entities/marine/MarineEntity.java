@@ -25,7 +25,7 @@ public class MarineEntity extends EntityMob {
     }
 
     /**
-     * No AI at all. Without {@code isAIEnabled()} a 1.7.10 mob runs the old built-in AI from this method (random
+     * No AI at all. Without {@code isAIEnabled()} a 1.6.4 mob runs the old built-in AI from this method (random
      * wandering, hunting players), so leaving it empty keeps the marine standing still.
      */
     @Override
@@ -44,7 +44,7 @@ public class MarineEntity extends EntityMob {
         return true;
     }
 
-    /** 1.7.10 has no off hand or handedness; the marine is always right-handed. */
+    /** 1.6.4 has no off hand or handedness; the marine is always right-handed. */
     public boolean isLeftHanded() {
         return false;
     }

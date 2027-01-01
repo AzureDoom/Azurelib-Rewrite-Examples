@@ -5,7 +5,7 @@ import mod.azure.azurelib.animation.play_behavior.AzWeightedPoolBehavior;
 
 import mod.azure.azexamples.CommonStrings;
 
-public class ManulAnimationDispatcher extends ManulAnimator {
+public class ManulAnimationDispatcher {
 
     /**
      * Picks a new idle each time the current one finishes, using the real animation length. 75% / 25%, same odds as the

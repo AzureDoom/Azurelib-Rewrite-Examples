@@ -1,25 +1,26 @@
 package mod.azure.azexamples.blocks;
 
+import mod.azure.azexamples.CommonStrings;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.world.World;
 
 import mod.azure.azexamples.blocks.blockentity.StargateBlockEntity;
 
 public class StargateBlock extends BlockContainer {
 
-    public StargateBlock() {
-        super(Material.iron);
-        this.setStepSound(soundTypeMetal);
+    public StargateBlock(int id) {
+        super(id, Material.iron);
+        this.setStepSound(soundMetalFootstep);
+        this.setTextureName(CommonStrings.MOD_ID + ":stargate");
         this.setHardness(5.0F);
         this.setResistance(8.0F);
     }
 
     @Override
-    public TileEntity createNewTileEntity(World world, int meta) {
+    public TileEntity createNewTileEntity(World world) {
         return new StargateBlockEntity();
     }
 
@@ -53,13 +54,11 @@ public class StargateBlock extends BlockContainer {
         float subY,
         float subZ
     ) {
-        if (!world.isRemote && world.getTileEntity(x, y, z) instanceof StargateBlockEntity) {
-            StargateBlockEntity stargate = (StargateBlockEntity) world.getTileEntity(x, y, z);
+        if (!world.isRemote && world.getBlockTileEntity(x, y, z) instanceof StargateBlockEntity) {
+            StargateBlockEntity stargate = (StargateBlockEntity) world.getBlockTileEntity(x, y, z);
 
             stargate.cycleMode();
-            player.addChatComponentMessage(
-                new ChatComponentTranslation(stargate.getMode().translationKey())
-            );
+            player.addChatMessage(stargate.getMode().translationKey());
         }
 
         return true;

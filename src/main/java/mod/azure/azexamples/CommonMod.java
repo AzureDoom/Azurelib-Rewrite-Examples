@@ -1,8 +1,11 @@
 package mod.azure.azexamples;
 
-import cpw.mods.fml.common.FMLCommonHandler;
-import net.minecraft.init.Items;
+import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.registry.TickRegistry;
+import cpw.mods.fml.relauncher.Side;
+import net.minecraft.item.Item;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.common.Configuration;
 
 import mod.azure.azurelib.animation.cache.AzIdentityRegistry;
 
@@ -21,11 +24,14 @@ public final class CommonMod {
     }
 
     /**
-     * 1.7.10 has no registry events; blocks, items, tile entities and entities are registered during pre-init.
+     * 1.6.4 has no registry events; blocks, items, tile entities and entities are registered during pre-init.
      */
-    public static void preInit() {
-        BlockRegistry.register();
-        ItemRegistry.register();
+    public static void preInit(FMLPreInitializationEvent event) {
+        Configuration config = new Configuration(event.getSuggestedConfigurationFile());
+        config.load();
+        BlockRegistry.register(config);
+        ItemRegistry.register(config);
+        config.save();
         EntityRegistry.register();
     }
 
@@ -43,13 +49,12 @@ public final class CommonMod {
             ItemRegistry.DOOMICORN_LEGGINGS,
             ItemRegistry.DOOMICORN_BOOTS,
             BlockRegistry.stargateItem(),
-            Items.diamond_sword,
-            Items.diamond_helmet,
-            Items.diamond_chestplate,
-            Items.diamond_leggings,
-            Items.diamond_boots
+            Item.swordDiamond,
+            Item.helmetDiamond,
+            Item.plateDiamond,
+            Item.legsDiamond,
+            Item.bootsDiamond
         );
-        // 1.7.10 fires tick events on FML's bus.
-        FMLCommonHandler.instance().bus().register(new DiamondArmorEvents());
+        TickRegistry.registerTickHandler(new DiamondArmorEvents(), Side.SERVER);
     }
 }

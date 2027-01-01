@@ -1,5 +1,6 @@
 package mod.azure.azexamples.items.gunwitharm;
 
+import net.minecraft.util.EnumMovingObjectType;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -22,18 +23,19 @@ public class GunWithArmItem extends Item {
     final GunWithArmDispatcher dispatcher;
 
     /**
-     * 1.7.10 has no item cooldown tracker, so the next allowed shot is kept per player (and per side, since the client
+     * 1.6.4 has no item cooldown tracker, so the next allowed shot is kept per player (and per side, since the client
      * and server each run this item's logic).
      */
     private final Map<World, Map<UUID, Long>> nextShot = new WeakHashMap<>();
 
-    public GunWithArmItem() {
+    public GunWithArmItem(int id) {
+        super(id);
         this.setMaxStackSize(1);
         this.dispatcher = new GunWithArmDispatcher();
     }
 
     @Override
-    public void onUsingTick(ItemStack stack, EntityPlayer player, int count) {
+    public void onUsingItemTick(ItemStack stack, EntityPlayer player, int count) {
         Map<UUID, Long> shots = nextShot.computeIfAbsent(
             player.worldObj,
             world -> new java.util.HashMap<>()
@@ -54,7 +56,7 @@ public class GunWithArmItem extends Item {
             fire(player.worldObj, player, stack, hitResult);
         }
 
-        super.onUsingTick(stack, player, count);
+        super.onUsingItemTick(stack, player, count);
     }
 
     @Override
@@ -89,12 +91,11 @@ public class GunWithArmItem extends Item {
         double endZ = startZ + dirZ * range;
 
         // Give the block raycast its own vectors.
-        MovingObjectPosition blockHit = world.func_147447_a(
+        MovingObjectPosition blockHit = world.rayTraceBlocks_do_do(
             Vec3.createVectorHelper(startX, startY, startZ),
             Vec3.createVectorHelper(endX, endY, endZ),
             false,
-            true,
-            false
+            true
         );
 
         // Create fresh vectors for entity intersection checks.
@@ -120,11 +121,12 @@ public class GunWithArmItem extends Item {
         double closestDistance = maxDistance;
 
         for (
-            Entity entity : world.getEntitiesWithinAABBExcludingEntity(
+            Object candidate : world.getEntitiesWithinAABBExcludingEntity(
                 player,
                 searchBox
             )
         ) {
+            Entity entity = (Entity) candidate;
 
             if (
                 !(entity instanceof EntityLivingBase)
@@ -172,10 +174,9 @@ public class GunWithArmItem extends Item {
         }
 
         if (closestEntity != null) {
-            return new MovingObjectPosition(
-                closestEntity,
-                closestHitVec
-            );
+            MovingObjectPosition entityHit = new MovingObjectPosition(closestEntity);
+            entityHit.hitVec = closestHitVec;
+            return entityHit;
         }
 
         return blockHit;
@@ -217,7 +218,7 @@ public class GunWithArmItem extends Item {
         }
 
         if (
-            hitResult.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY
+            hitResult.typeOfHit == EnumMovingObjectType.ENTITY
                 && hitResult.entityHit instanceof EntityLivingBase
         ) {
 
@@ -241,7 +242,8 @@ public class GunWithArmItem extends Item {
             return false;
         }
 
-        ItemStack inUse = ((EntityPlayer) entity).getItemInUse();
-        return inUse != null && inUse.getItem() instanceof GunWithArmItem;
+        EntityPlayer player = (EntityPlayer) entity;
+        ItemStack held = player.getCurrentEquippedItem();
+        return player.isUsingItem() && held != null && held.getItem() instanceof GunWithArmItem;
     }
 }

@@ -2,9 +2,9 @@ package mod.azure.azexamples.mixins;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemRenderer;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -18,33 +18,25 @@ import mod.azure.azexamples.items.gunwitharm.GunWithArmItem;
 @Mixin(ItemRenderer.class)
 public abstract class ItemRendererMixin {
 
-    @Shadow
-    private Minecraft mc;
-
-    @Shadow
-    private ItemStack itemToRender;
-
-    @Shadow
-    private float equippedProgress;
-
-    @Shadow
-    private float prevEquippedProgress;
-
     @Inject(method = "updateEquippedItem", at = @At("TAIL"))
     private void azexamples$cancelAnimation(CallbackInfo ci) {
-        if (this.mc.thePlayer == null) {
+        EntityPlayer player = Minecraft.getMinecraft().thePlayer;
+
+        if (player == null) {
             return;
         }
 
-        ItemStack held = this.mc.thePlayer.inventory.getCurrentItem();
+        ItemRendererAccessor accessor = (ItemRendererAccessor) this;
+        ItemStack held = player.inventory.getCurrentItem();
+        ItemStack rendered = accessor.azexamples$getItemToRender();
 
         if (
-            held != null && this.itemToRender != null && held.getItem() instanceof GunWithArmItem && held
-                .getItem() == this.itemToRender.getItem()
+            held != null && rendered != null && held.getItem() instanceof GunWithArmItem
+                && held.getItem() == rendered.getItem()
         ) {
-            this.equippedProgress = 1.0F;
-            this.prevEquippedProgress = 1.0F;
-            this.itemToRender = held;
+            accessor.azexamples$setEquippedProgress(1.0F);
+            accessor.azexamples$setPrevEquippedProgress(1.0F);
+            accessor.azexamples$setItemToRender(held);
         }
     }
 }

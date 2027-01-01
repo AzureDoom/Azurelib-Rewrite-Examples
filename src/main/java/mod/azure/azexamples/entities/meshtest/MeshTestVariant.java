@@ -89,17 +89,17 @@ public enum MeshTestVariant {
      */
     ANIMATED_OWNER("mesh_animated_owner", "mesh_animated_owner", false, "stack", "rest");
 
-    private final ResourceLocation model;
+    private final String modelPath;
 
-    private final ResourceLocation animations;
+    private final String animationsPath;
 
     private final boolean alternateStart;
 
     private final List<AzCommand> commands;
 
     MeshTestVariant(String model, String animations, boolean alternateStart, String... animationNames) {
-        this.model = CommonMod.modResource("geo/entity/" + model + ".geo.json");
-        this.animations = CommonMod.modResource("animations/entity/" + animations + ".animation.json");
+        this.modelPath = "geo/entity/" + model + ".geo.json";
+        this.animationsPath = "animations/entity/" + animations + ".animation.json";
         this.alternateStart = alternateStart;
         this.commands = Arrays.stream(animationNames)
             .map(name -> AzCommand.create(CommonStrings.BASE_CONTROLLER, name, AzPlayBehaviors.LOOP))
@@ -107,11 +107,11 @@ public enum MeshTestVariant {
     }
 
     public ResourceLocation model() {
-        return model;
+        return CommonMod.modResource(modelPath);
     }
 
     public ResourceLocation animations() {
-        return animations;
+        return CommonMod.modResource(animationsPath);
     }
 
     public int animationCount() {
